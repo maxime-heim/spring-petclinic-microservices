@@ -145,10 +145,6 @@ spec:
                 secretKeyRef:
                   name: {{ include "petclinic.genai.secretName" $ | quote }}
                   key: OPENAI_API_KEY
-            # Reactive, but with Tomcat (webmvc) besides Netty: on a separate management
-            # port, both would create its server and the service would not start.
-            - name: SPRING_AUTOCONFIGURE_EXCLUDE
-              value: org.springframework.boot.tomcat.autoconfigure.actuate.web.server.TomcatReactiveManagementContextAutoConfiguration
             {{- end }}
             {{- with $service.env }}
             {{- toYaml . | nindent 12 }}
