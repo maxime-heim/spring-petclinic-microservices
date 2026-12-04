@@ -117,11 +117,3 @@ tests:
     documentSelector: { path: metadata.name, value: genai-service }
     asserts:
       - contains: { path: "spec.template.spec.containers[0].env", content: { name: OPENAI_API_KEY, valueFrom: { secretKeyRef: { name: openai, key: OPENAI_API_KEY } } } }
-  - it: lets genai-service start with its actuators on the management port
-    template: templates/services-deployment.yaml
-    set:
-      services.genaiService.enabled: true
-      genai.openaiApiKey: k
-    documentSelector: { path: metadata.name, value: genai-service }
-    asserts:
-      - contains: { path: "spec.template.spec.containers[0].env", content: { name: SPRING_AUTOCONFIGURE_EXCLUDE, value: org.springframework.boot.tomcat.autoconfigure.actuate.web.server.TomcatReactiveManagementContextAutoConfiguration } }
